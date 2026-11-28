@@ -104,7 +104,7 @@ def calculate_hydrophobicity(sequence, scale):
 if filtered_sequences:
     col1, col2 = st.columns(2)
     with col1:
-        window_size = st.slider("Sliding Window Size (aa)", min_value=3, max_value=21, value=9, step=2)
+        window_size = st.slider("Sliding Window Size (aa)", min_value=3, max_value=21, value=15, step=2)
 
     st.subheader("Maximum Hydrophobicity Cutoffs for Solvent Accessibility")
     st.caption("Lower or negative values represent higher solvent exposure/accessibility. Cysteines ABOVE these cutoffs are discarded as buried.")
@@ -113,7 +113,7 @@ if filtered_sequences:
     with col3:
         kd_threshold = st.number_input("Max Kyte-Doolittle Cutoff", min_value=-5.0, max_value=5.0, value=0.0, step=0.1)
     with col4:
-        uhs_threshold = st.number_input("Max UHS Cutoff", min_value=-1.0, max_value=1.0, value=0.10, step=0.01)
+        uhs_threshold = st.number_input("Max UHS Cutoff", min_value=-1.0, max_value=1.0, value=0.0, step=0.01)
 
     st.markdown("---")
 
@@ -278,9 +278,9 @@ st.markdown("---")
 st.header("Bibliography")
 st.markdown("""
 **Biophysical Scales (Surface Accessibility):**
-* Koehler, J., Woetzel, N., Staritzbichler, R., Sanders, C. R., & Meiler, J. (2009). A unified hydrophobicity scale for multispan membrane proteins. *Proteins*, 76(1), 13-29. [https://doi.org/10.1002/prot.22315](https://doi.org/10.1002/prot.22315)
-* Kyte, J., & Doolittle, R. F. (1982). A simple method for displaying the hydropathic character of a protein. *Journal of Molecular Biology*, 157(1), 105–132. [https://doi.org/10.1016/0022-2836(82)90515-0](https://doi.org/10.1016/0022-2836(82)90515-0)
+- Koehler, J., Woetzel, N., Staritzbichler, R., Sanders, C. R., & Meiler, J. (2009). A unified hydrophobicity scale for multispan membrane proteins. *Proteins*, 76(1), 13-29. [https://doi.org/10.1002/prot.22315](https://doi.org/10.1002/prot.22315)
+- Kyte, J., & Doolittle, R. F. (1982). A simple method for displaying the hydropathic character of a protein. *Journal of Molecular Biology*, 157(1), 105–132. [https://doi.org/10.1016/0022-2836(82)90515-0](https://doi.org/10.1016/0022-2836(82)90515-0)
 
 **Deep Learning Architecture:**
-* Wang, D., Guan, Y., Shu, Q., Song, B., & Xu, D. (2017). MusiteDeep: A deep-learning framework for general and kinase-specific phosphorylation site prediction. *Bioinformatics*, 33(24), 3909–3916. [https://doi.org/10.1093/bioinformatics/btx496](https://doi.org/10.1093/bioinformatics/btx496)
+-Wang, D., Liu, D., Yuchi, J., He, F., Jiang, Y., Cai, S., Li, J., & Xu, D. (2020). MusiteDeep: A deep-learning based webserver for protein post-translational modification site prediction and visualization. *Nucleic Acids Research*, 48(W1), W140–W146. (https://doi.org/10.1093/nar/gkaa275)
 """)
